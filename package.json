@@ -1,0 +1,30 @@
+{
+  "name": "usina-costa-mix",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "model": "node tools/texture.mjs && python3 tools/truck.py && python3 tools/truck.py --motion && node tools/optimize.mjs && node tools/poster.mjs"
+  },
+  "dependencies": {
+    "three": "^0.180.0",
+    "@fontsource/anton": "^5.2.6",
+    "@fontsource-variable/manrope": "^5.2.6"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0",
+    "typescript": "^5.9.3",
+    "@types/three": "^0.180.0",
+    "@types/node": "^22.0.0",
+    "@playwright/test": "^1.58.0",
+    "@gltf-transform/core": "^4.2.1",
+    "@gltf-transform/extensions": "^4.2.1",
+    "@gltf-transform/functions": "^4.2.1",
+    "meshoptimizer": "^0.25.0",
+    "sharp": "^0.34.4"
+  }
+}

@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="pt-BR" data-type="service">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f1f1ec" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <title>Usina Costa Mix | Concreto usinado em Poá e Alto Tietê</title>
+    <meta
+      name="description"
+      content="Produção de concreto usinado em Poá, bombeamento e acompanhamento técnico no Alto Tietê. Calcule o volume e prepare seu pedido de orçamento."
+    />
+    <meta property="og:title" content="Usina Costa Mix | Concreto usinado em Poá e Alto Tietê" />
+    <meta
+      property="og:description"
+      content="Conheça a usina, calcule o volume de concreto e prepare seu pedido de orçamento."
+    />
+    <link rel="icon" href="/costamix.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="/frota.webp"
+      imagesrcset="/frota-m.webp 1050w, /frota.webp 1960w"
+      imagesizes="(max-width: 700px) 120vw, 94vw"
+      fetchpriority="high"
+    />
+    <link rel="preload" as="image" href="/concreto.webp" media="(min-width: 701px)" />
+    <script>
+      if ((!location.hash || location.hash === '#inicio') && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        document.documentElement.classList.add('entering')
+    </script>
+    <link rel="stylesheet" href="/src/site.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#inicio">Ir ao conteúdo</a>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="diagonal" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></symbol>
+      <symbol id="seta" viewBox="0 0 24 24"><path d="M2 12h20M13 3l9 9-9 9" /></symbol>
+      <symbol id="fechar" viewBox="0 0 24 24"><path d="m3 3 18 18M3 21 21 3" /></symbol>
+    </svg>
+    <div class="loading" role="status" aria-live="polite" aria-atomic="true">
+      <div class="loader-lockup">
+        <div class="loader-name" aria-hidden="true">Costa <b>Mix</b></div>
+        <div class="track" aria-hidden="true"><i></i></div>
+        <div class="loader-status">Carregando <span>0%</span></div>
+      </div>
+    </div>
+    <header>
+      <a class="logo" href="#inicio" aria-label="Usina Costa Mix, início"
+        ><img width="346" height="356" src="/costamix.webp" alt="Usina Costa Mix"
+      /></a>
+      <nav id="nav" aria-label="Principal">
+        <a href="#usina">A usina</a><a href="#servicos">Serviços</a><a href="#estrutura">Estrutura</a
+        ><a href="#calculadora">Calculadora</a><a href="#duvidas">Dúvidas</a>
+      </nav>
+      <button class="btn quote" data-quote>
+        Solicitar orçamento <svg><use href="#diagonal" /></svg>
+      </button>
+      <button class="hamb" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </header>
+    <main id="inicio">
+      <div id="journey">
+        <div class="stage">
+          <h1>
+            <span class="sr">Usina </span><span class="display">Costa Mix</span
+            ><span class="sr"> – Concreto usinado em Poá</span>
+          </h1>
+          <div class="terrain"></div>
+          <img
+            class="poster"
+            src="/frota.webp"
+            srcset="/frota-m.webp 1050w, /frota.webp 1960w"
+            sizes="(max-width: 700px) 120vw, 94vw"
+            width="1960"
+            height="1460"
+            alt=""
+            fetchpriority="high"
+          />
+          <canvas></canvas>
+        </div>
+        <section class="hero" aria-label="Apresentação">
+          <div class="orbit" hidden></div>
+          <div class="edge">
+            <p>Concreto usinado e<br />bombeamento no Alto Tietê.</p>
+            <a href="#usina" class="explore" aria-label="Role para explorar a usina"
+              ><svg><use href="#seta" /></svg><span>Role para explorar</span></a
+            >
+            <div class="spin" hidden>
+              <button class="round prev" aria-label="Girar caminhão para a esquerda">
+                <svg><use href="#seta" /></svg>
+              </button>
+              <button
+                class="reset"
+                aria-label="Restaurar visão inicial do caminhão"
+                title="Restaurar visão inicial"
+              >
+                <svg viewBox="0 0 56 24">
+                  <path d="M8 2C-4 7 1 16 25 16m-7-5 7 5-7 5M48 2C59 7 55 15 32 16" /></svg
+                >360°
+              </button>
+              <button class="round next" aria-label="Girar caminhão para a direita">
+                <svg><use href="#seta" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="chapter plant" id="usina">
+          <div class="copy">
+            <span class="eyebrow">A usina</span>
+            <h2>De Poá para <br />o Alto Tietê</h2>
+            <p>
+              Na Costa Mix, acompanhamos o concreto desde a escolha dos agregados até a entrega na obra.
+              A central de Poá reúne a dosagem, o carregamento e a frota de betoneiras.
+            </p>
+            <button class="text-link" id="story-link">
+              Conheça nossa história <svg><use href="#diagonal" /></svg>
+            </button>
+            <img
+              src="/fotos/12_operacao_carregamento.webp"
+              width="680"
+              height="510"
+              loading="lazy"
+              alt="Betoneira da Costa Mix na central de carregamento em Poá"
+            />
+          </div>
+        </section>
+        <section id="servicos" class="chapter services">
+          <div class="copy">
+            <span class="eyebrow">Serviços</span>
+            <h2>Na sua obra</h2>
+            <details name="service" open>
+              <summary>Concreto usinado</summary>
+              <p>
+                Produzimos o concreto conforme as especificações do projeto e fazemos a entrega em
+                caminhões-betoneira.
+              </p>
+            </details>
+            <details name="service">
+              <summary>Bombeamento</summary>
+              <p>
+                A bomba leva o concreto do caminhão até o ponto de aplicação. Consulte a equipe sobre o
+                acesso e a distância na sua obra.
+              </p>
+            </details>
+            <details name="service">
+              <summary>Acompanhamento técnico</summary>
+              <p>
+                Nas visitas e vistorias, a equipe avalia as condições do local para ajudar a planejar a
+                concretagem.
+              </p>
+            </details>
+            <a class="text-link" href="#calculadora"
+              >Calcular volume <svg><use href="#seta" /></svg
+            ></a>
+          </div>
+        </section>
+      </div>
+      <section class="reveal-chapter" id="maquete" aria-labelledby="reveal-title">
+        <div class="reveal-stage">
+          <div class="reveal-ground" aria-hidden="true"></div>
+          <div class="reveal-message">
+            <span>DA USINA</span><span>ATÉ A OBRA</span>
+          </div>
+          <p class="reveal-note">Produção, cuidado e entrega.<br />Tudo começa em Poá.</p>
+          <div class="reveal-frame">
+            <picture class="reveal-model">
+              <source media="(prefers-reduced-motion: no-preference)" srcset="/usina-giro.webp" />
+              <img src="/usina-maquete.webp" width="800" height="500" loading="lazy" fetchpriority="low" alt="Maquete ilustrativa da Costa Mix com silo, central de dosagem, baias de agregados e betoneiras." />
+            </picture>
+            <span class="reveal-model-label">Maquete ilustrativa</span>
+            <div class="reveal-frame-copy"><span>USINA COSTA MIX / POÁ, SP</span><h2 id="reveal-title">Da produção<br />à entrega.</h2></div>
+          </div>
+        </div>
+      </section>
+      <section class="gallery dark block" id="estrutura">
+        <div class="gallery-index" aria-hidden="true">01 / A USINA</div>
+        <div class="gal-intro">
+          <span class="eyebrow">Estrutura</span>
+          <h2>Dentro <br />da usina</h2>
+          <p>
+            O controle da produção começa no painel de dosagem. Na central, cada carga segue para a
+            betoneira que vai até a obra.
+          </p>
+          <div class="gallery-nav" role="group" aria-label="Fotos da usina">
+            <button class="round prev" aria-label="Foto anterior">
+              <svg><use href="#seta" /></svg>
+            </button>
+            <span aria-live="polite">01 / 06</span>
+            <button class="round next" aria-label="Próxima foto">
+              <svg><use href="#seta" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="photos" role="group" aria-label="Galeria da Costa Mix">
+          <img
+            width="680"
+            height="510"
+            loading="lazy"
+            data-src="/fotos/07_central_producao.webp"
+            alt="Central de produção e caminhão sob a estrutura de carregamento"
+          />
+          <img
+            width="680"
+            height="510"
+            loading="lazy"
+            data-src="/fotos/03_painel_producao.webp"
+            alt="Painel de controle da dosagem"
+          />
+          <img
+            width="382"
+            height="510"
+            loading="lazy"
+            data-src="/fotos/06_silo_e_equipamentos.webp"
+            alt="Silo e equipamentos da usina"
+          />
+          <img
+            width="382"
+            height="510"
+            loading="lazy"
+            data-src="/fotos/05_pa_carregadeira.webp"
+            alt="Pá-carregadeira para movimentação de agregados"
+          />
+          <img
+            width="680"
+            height="510"
+            loading="lazy"
+            data-src="/fotos/11_visao_geral_usina.webp"
+            alt="Vista geral da área de produção"
+          />
+          <img
+            width="680"
+            height="510"
+            loading="lazy"
+            data-src="/fotos/02_frota_alinhada.webp"
+            alt="Caminhões-betoneira da Costa Mix alinhados"
+          />
+        </div>
+      </section>
+      <section class="process-story" aria-labelledby="process-heading">
+        <div class="process-photo">
+          <img src="/fotos/05_pa_carregadeira.webp" width="382" height="510" loading="lazy" alt="Pá-carregadeira na área de produção da Costa Mix" />
+        </div>
+        <div class="process-copy">
+          <span class="eyebrow">Da origem à obra</span>
+          <h2 id="process-heading">Concreto<br /><span>em movimento.</span></h2>
+          <p>Conhecer a origem dos agregados e acompanhar as etapas da produção faz parte do trabalho que começa na usina e segue até a sua obra.</p>
+          <a class="text-link" href="#calculadora">Planeje sua concretagem <svg><use href="#seta" /></svg></a>
+        </div>
+        <span class="process-number" aria-hidden="true">02</span>
+      </section>
+      <section class="journey-story" aria-labelledby="journey-heading">
+        <div class="journey-story-head">
+          <span class="eyebrow">Da usina até você</span>
+          <span class="journey-story-index">03 / O CAMINHO</span>
+        </div>
+        <h2 id="journey-heading">Cada obra tem<br /><em>um caminho.</em></h2>
+        <div class="journey-story-grid">
+          <div class="journey-story-photo"><img src="/fotos/12_operacao_carregamento.webp" width="680" height="510" loading="lazy" alt="Betoneira junto à central de carregamento da Costa Mix" /></div>
+          <div class="journey-steps">
+            <p>Da primeira conversa à entrega, os detalhes da obra orientam o planejamento da concretagem.</p>
+            <ol>
+              <li><span>01</span><div><strong>Conte sobre a obra</strong><p>Informe o local, o volume estimado e a data pretendida.</p></div></li>
+              <li><span>02</span><div><strong>Consulte as condições</strong><p>Converse com a equipe sobre fornecimento e bombeamento.</p></div></li>
+              <li><span>03</span><div><strong>Programe a entrega</strong><p>Combine a concretagem de acordo com as necessidades da obra.</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="two-worlds" aria-labelledby="two-worlds-title">
+        <div class="two-worlds-photo two-worlds-photo-left" aria-hidden="true"></div>
+        <div class="two-worlds-photo two-worlds-photo-right" aria-hidden="true"></div>
+        <span class="two-worlds-kicker">COSTA MIX / PRODUÇÃO E ENTREGA</span>
+        <h2 id="two-worlds-title" class="sr">Da usina à sua obra</h2>
+        <div class="two-worlds-columns">
+          <div><h3><span>Na</span> usina</h3><p>Conheça a estrutura, os equipamentos e as etapas da produção.</p><a href="#estrutura" aria-label="Conhecer a estrutura da usina">Explorar a usina <svg><use href="#seta" /></svg></a></div>
+          <div><h3><span>Na</span> obra</h3><p>Planeje o volume e converse com a equipe sobre sua concretagem.</p><a href="#calculadora" aria-label="Calcular o volume para a obra">Planejar a obra <svg><use href="#seta" /></svg></a></div>
+        </div>
+      </section>
+      <section class="block calculator" id="calculadora">
+        <div>
+          <span class="eyebrow">Calculadora de concreto</span>
+          <h2>Quantos m³ <br />você precisa?</h2>
+          <p>
+            Estime o volume de uma laje maciça ou de um piso retangular. Confirme a quantidade com o
+            responsável técnico pela obra.
+          </p>
+          <svg
+            class="slab"
+            viewBox="0 0 420 174"
+            role="img"
+            aria-label="Medidas da peça retangular em perspectiva"
+          >
+            <path d="m23 78 143-65 226 58-143 68z" fill="#ffffff55" />
+            <path d="M23 78v20l226 61 143-68V71m-143 68v20" />
+            <path d="M166 13v20L23 98m143-65 226 58" stroke-dasharray="4 4" />
+            <g fill="currentColor">
+              <circle cx="109" cy="111" r="13" />
+              <circle cx="301" cy="114" r="13" />
+              <circle cx="392" cy="81" r="13" />
+            </g>
+            <g text-anchor="middle" font-size="14" stroke="none" fill="white">
+              <text x="109" y="116">C</text>
+              <text x="301" y="119">L</text>
+              <text x="392" y="86">E</text>
+            </g>
+          </svg>
+        </div>
+        <form id="calc">
+          <label
+            >Comprimento (m)<input name="comprimento" placeholder="0,00" inputmode="decimal" required
+          /></label>
+          <label
+            >Largura (m)<input name="largura" placeholder="0,00" inputmode="decimal" required
+          /></label>
+          <label
+            >Espessura (cm)<input name="espessura" placeholder="0,00" inputmode="decimal" required
+          /></label>
+          <div class="result">Volume estimado <output>— m³</output></div>
+          <button class="btn ink">
+            Calcular volume <svg><use href="#seta" /></svg>
+          </button>
+        </form>
+      </section>
+      <section id="duvidas" class="block faq">
+        <span class="faq-index" aria-hidden="true">04 / ATENDIMENTO</span>
+        <div>
+          <span class="eyebrow">Atendimento</span>
+          <h2>Dúvidas <br />frequentes</h2>
+        </div>
+        <div>
+          <details>
+            <summary>Como pedir um orçamento?</summary>
+            <p>
+              Informe o local da obra, o volume estimado e a data desejada. Se souber a resistência
+              prevista no projeto (FCK), inclua essa informação.
+            </p>
+            <button class="text-link" data-quote>
+              Solicitar orçamento <svg><use href="#diagonal" /></svg>
+            </button>
+          </details>
+          <details>
+            <summary>Quanto custa o m³ de concreto?</summary>
+            <p>
+              O valor depende das especificações do concreto, do volume e do local de entrega. A equipe
+              prepara a cotação com os dados da obra.
+            </p>
+          </details>
+          <details>
+            <summary>Vocês fazem bombeamento?</summary>
+            <p>
+              Sim. Indique no pedido se precisa de bomba para que a equipe confirme as condições e a
+              disponibilidade.
+            </p>
+          </details>
+          <details>
+            <summary>É possível agendar uma visita técnica?</summary>
+            <p>
+              Sim. Na solicitação, informe o endereço da obra e mencione a necessidade de uma vistoria.
+            </p>
+          </details>
+          <details>
+            <summary>Minha cidade está na área de entrega?</summary>
+            <p>
+              Atendemos o Alto Tietê a partir de Poá. Consulte a disponibilidade para o endereço da sua
+              obra ao solicitar o orçamento.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="dark">
+      <div class="footer-photo" aria-hidden="true"></div>
+      <div class="footer-topline"><span>Da usina para a sua obra</span><span>Poá / Alto Tietê</span></div>
+      <div class="footer-lead">
+        <span class="eyebrow">Vamos conversar</span>
+        <h2>Vamos programar<br />sua concretagem?</h2>
+        <p>Conte onde será a obra, o volume estimado e a data pretendida. Nossa equipe ajuda você a preparar o pedido.</p>
+        <button class="btn" data-quote>Solicitar orçamento <svg><use href="#diagonal" /></svg></button>
+      </div>
+      <div class="footer-details">
+        <div><span class="footer-label">Onde estamos</span><p>Poá, São Paulo<br />Atendimento no Alto Tietê</p></div>
+        <div><span class="footer-label">Explore</span><a href="#usina">A usina</a><a href="#servicos">Serviços</a><a href="#estrutura">Estrutura</a><a href="#calculadora">Calculadora</a><a href="#duvidas">Dúvidas</a></div>
+        <div><span class="footer-label">Acompanhe</span><a href="https://www.instagram.com/usinacostamix/" target="_blank" rel="noopener">Instagram <svg><use href="#diagonal" /></svg></a><p>Conheça mais do dia a dia da Costa Mix.</p></div>
+      </div>
+      <div class="bottom"><span>Usina Costa Mix · Poá, SP</span><a href="#inicio">Voltar ao topo ↑</a></div>
+    </footer>
+    <dialog id="story" aria-labelledby="story-heading">
+      <button class="close round" aria-label="Fechar história">
+        <svg><use href="#fechar" /></svg>
+      </button>
+      <span class="eyebrow">Costa Mix</span>
+      <h2 id="story-heading">Além da usina</h2>
+      <p>
+        Em 2025, a betoneira rosa da Costa Mix ganhou destaque na imprensa. Com Valéria Alves ao volante,
+        o caminhão chamou atenção para a presença das mulheres na construção civil.
+      </p>
+      <p>Em Poá, a Costa Mix também apoia a Corrida e Caminhada da Inclusão da APAE.</p>
+      <a
+        class="text-link"
+        href="https://www.instagram.com/usinacostamix/reel/DL02XJpt3C4/"
+        target="_blank"
+        rel="noopener"
+        >Ver a betoneira rosa no Instagram <svg><use href="#diagonal" /></svg
+      ></a>
+    </dialog>
+    <dialog id="quote" aria-labelledby="quote-heading">
+      <button class="close round" aria-label="Fechar orçamento">
+        <svg><use href="#fechar" /></svg>
+      </button>
+      <span class="eyebrow">Usina Costa Mix</span>
+      <h2 id="quote-heading">Orçamento</h2>
+      <form id="request">
+        <label>Seu nome<input autocomplete="name" name="nome" required maxlength="90" /></label>
+        <label>Cidade ou endereço da obra<input name="obra" required maxlength="180" /></label>
+        <label>Data pretendida<input name="data" type="date" required /></label>
+        <label>Volume (m³)<input name="volume" inputmode="decimal" required /></label>
+        <label>FCK (MPa, opcional)<input name="fck" inputmode="decimal" /></label>
+        <label
+          >Bombeamento<select name="bomba">
+            <option>A confirmar</option>
+            <option>Sim</option>
+            <option>Não</option>
+          </select></label
+        >
+        <label>Observações (opcional)<input name="obs" maxlength="240" /></label>
+        <button class="btn">
+          Preparar mensagem para WhatsApp <svg><use href="#seta" /></svg>
+        </button>
+      </form>
+      <div id="preview" hidden>
+        <label>Mensagem para WhatsApp<textarea rows="9"></textarea></label>
+        <p>
+          O número de atendimento está em validação. Copie a mensagem para enviar ao contato da usina.
+        </p>
+        <button class="btn" id="copy">Copiar mensagem</button>
+        <button class="text-link" id="edit">Editar pedido</button>
+        <p role="status"></p>
+      </div>
+    </dialog>
+  </body>
+</html>
