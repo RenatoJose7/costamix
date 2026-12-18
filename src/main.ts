@@ -1,4 +1,5 @@
 import { forms } from './forms'
+import { setupGallery } from './gallery'
 import { renderer, type Controller } from './renderer'
 const el = <E extends HTMLElement = HTMLElement>(s: string) => document.querySelector<E>(s)!
 const journey = el('#journey'),
@@ -30,54 +31,8 @@ document.addEventListener('keydown', (e) => {
   }
 })
 forms()
-const photos = el('.photos'),
-  list = Array.from(photos.querySelectorAll('img'))
-let current = 0
-function photo(n: number) {
-  if (list.every((image) => image.hidden)) {
-    photos.hidden = true
-    el('.gallery-nav').hidden = true
-    return
-  }
-  const step = n < current ? -1 : 1
-  current = (n + list.length) % list.length
-  while (list[current].hidden) current = (current + step + list.length) % list.length
-  list[current].loading = 'eager'
-  list.forEach((img, i) => {
-    img.classList.toggle('current', i === current)
-    img.setAttribute('aria-hidden', String(i !== current))
-  })
-  const available = list.filter((image) => !image.hidden)
-  el('.gallery-nav span').textContent =
-    '0' + (available.indexOf(list[current]) + 1) + ' / 0' + available.length
-}
-list.forEach((image) =>
-  image.addEventListener('error', () => {
-    image.hidden = true
-    if (image === list[current]) photo(current + 1)
-  }),
-)
-const galleryObserver = new IntersectionObserver(
-  (entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return
-    for (const image of list) image.src = image.dataset.src!
-    galleryObserver.disconnect()
-  },
-  { rootMargin: '75% 0px' },
-)
-galleryObserver.observe(photos)
-photo(0)
-el('.gallery-nav .next').onclick = () => photo(current + 1)
-el('.gallery-nav .prev').onclick = () => photo(current - 1)
-let startX = 0
-photos.onpointerdown = (e) => {
-  photos.setPointerCapture(e.pointerId)
-  startX = e.clientX
-}
-photos.ondragstart = () => false
-photos.onpointerup = (e) => {
-  if (Math.abs(e.clientX - startX) > 40) photo(current + Math.sign(startX - e.clientX))
-}
+
+setupGallery(el('#estrutura'), motion)
 
 let model:Controller|undefined,interactive=false
 const orbit=el('.orbit'), spin=el('.spin'), edge=el('.edge'), terrain=el('.terrain'), title=el('h1')
@@ -85,6 +40,21 @@ const pose:import('./renderer').Pose=[0,0,0,0]
 const clamp=(x:number)=>Math.max(0,Math.min(1,x))
 const smooth=(x:number)=>{const u=clamp(x);return u*u*(3-2*u)}
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t
+const truckSection = el('.two-worlds')
+const sectionTruck = el('.two-worlds-truck')
+let truckEntryRemaining = ''
+
+function updateTruckEntry() {
+  if (motion.matches) return
+  const { top, height } = truckSection.getBoundingClientRect()
+  const viewportHeight = window.innerHeight
+  // A distância restante zera quando os centros da seção e da tela se alinham.
+  const remaining = clamp((2 * top + height - viewportHeight) / (height + viewportHeight)).toFixed(4)
+  if (remaining === truckEntryRemaining) return
+  truckEntryRemaining = remaining
+  sectionTruck.style.setProperty('--truck-entry-remaining', remaining)
+}
+
 let rotation=0,target=0,pitch=0,tilt=0,frame=0,last=0
 let w=0,h=0,portrait=false,unit=0,serviceY=0,plantY=0
 let progress=0,visual=0,refine=0,force=true,active=true
@@ -134,6 +104,7 @@ function paint(now:number){
 }
 function invalidate(){if(active&&!document.hidden&&!frame)frame=requestAnimationFrame(paint)}
 function scroll(){
+  updateTruckEntry()
   const y=window.scrollY
   const wasActive=active
   active=y<serviceY+.55*h
@@ -166,6 +137,8 @@ function fit(){
   scroll()
 }
 new ResizeObserver(fit).observe(stage)
+new ResizeObserver(updateTruckEntry).observe(truckSection)
+motion.addEventListener('change', updateTruckEntry)
 fit()
 document.addEventListener('scroll',scroll,{passive:true})
 document.addEventListener('visibilitychange',()=>{force=true;invalidate()})

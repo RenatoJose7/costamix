@@ -67,7 +67,8 @@
       <div id="journey">
         <div class="stage">
           <h1>
-            <span class="sr">Usina </span><span class="display">Costa Mix</span
+            <span class="sr">Usina </span
+            ><span class="display"><span class="display-costa">Costa</span> <span class="display-mix">Mix</span></span
             ><span class="sr"> – Concreto usinado em Poá</span>
           </h1>
           <div class="terrain"></div>
@@ -166,92 +167,83 @@
           <div class="reveal-message">
             <span>DA USINA</span><span>ATÉ A OBRA</span>
           </div>
-          <p class="reveal-note">Produção, cuidado e entrega.<br />Tudo começa em Poá.</p>
+          <p class="reveal-note">Dosagem, carregamento<br />e expedição em Poá.</p>
           <div class="reveal-frame">
             <picture class="reveal-model">
+              <source media="(max-width: 630px) and (prefers-reduced-motion: no-preference)" srcset="/usina-giro-m.webp" />
               <source media="(prefers-reduced-motion: no-preference)" srcset="/usina-giro.webp" />
-              <img src="/usina-maquete.webp" width="800" height="500" loading="lazy" fetchpriority="low" alt="Maquete ilustrativa da Costa Mix com silo, central de dosagem, baias de agregados e betoneiras." />
+              <img src="/usina-maquete.webp" width="960" height="600" loading="lazy" fetchpriority="low" alt="Maquete ilustrativa da Costa Mix com silo, central de dosagem, baias de agregados e betoneiras." />
             </picture>
             <span class="reveal-model-label">Maquete ilustrativa</span>
             <div class="reveal-frame-copy"><span>USINA COSTA MIX / POÁ, SP</span><h2 id="reveal-title">Da produção<br />à entrega.</h2></div>
           </div>
         </div>
       </section>
-      <section class="gallery dark block" id="estrutura">
-        <div class="gallery-index" aria-hidden="true">01 / A USINA</div>
-        <div class="gal-intro">
-          <span class="eyebrow">Estrutura</span>
-          <h2>Dentro <br />da usina</h2>
-          <p>
-            O controle da produção começa no painel de dosagem. Na central, cada carga segue para a
-            betoneira que vai até a obra.
-          </p>
-          <div class="gallery-nav" role="group" aria-label="Fotos da usina">
-            <button class="round prev" aria-label="Foto anterior">
-              <svg><use href="#seta" /></svg>
-            </button>
-            <span aria-live="polite">01 / 06</span>
-            <button class="round next" aria-label="Próxima foto">
-              <svg><use href="#seta" /></svg>
-            </button>
+      <section class="gallery dark" id="estrutura" aria-labelledby="gallery-heading">
+        <div class="gallery-stage">
+          <div class="gallery-intro">
+            <div>
+              <span class="eyebrow">Estrutura</span>
+              <h2 id="gallery-heading">Dentro da usina</h2>
+            </div>
+            <p>O controle da produção começa no painel de dosagem. Na central, cada carga segue para a betoneira que vai até a obra.</p>
+            <div class="gallery-nav" role="group" aria-label="Fotos da usina" hidden>
+              <button class="round prev" aria-label="Foto anterior" aria-controls="gallery-photos" aria-disabled="true">
+                <svg><use href="#seta" /></svg>
+              </button>
+              <span aria-live="polite">01 / 06</span>
+              <button class="round next" aria-label="Próxima foto" aria-controls="gallery-photos">
+                <svg><use href="#seta" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="gallery-viewport" id="gallery-photos" role="group" aria-label="Galeria da Costa Mix" tabindex="0">
+            <div class="gallery-track">
+              <figure class="gallery-feature">
+                <figcaption>
+                  Central de produção
+                  <span class="gallery-description">O concreto é carregado diretamente na betoneira.</span>
+                </figcaption>
+                <img src="/fotos/07_central_producao.webp" width="680" height="510" loading="lazy" alt="Central de produção e caminhão sob a estrutura de carregamento" />
+              </figure>
+              <figure>
+                <figcaption>
+                  Painel de dosagem
+                  <span class="gallery-description">O operador acompanha as quantidades de cada material.</span>
+                </figcaption>
+                <img src="/fotos/03_painel_producao.webp" width="680" height="510" loading="lazy" alt="Painel de controle da dosagem" />
+              </figure>
+              <figure class="gallery-portrait">
+                <figcaption>
+                  Silo e equipamentos
+                  <span class="gallery-description">O silo armazena o cimento usado na mistura.</span>
+                </figcaption>
+                <img src="/fotos/06_silo_e_equipamentos.webp" width="382" height="510" loading="lazy" alt="Silo e equipamentos da usina" />
+              </figure>
+              <figure class="gallery-portrait">
+                <figcaption>
+                  Movimentação de agregados
+                  <span class="gallery-description">A pá-carregadeira movimenta areia e brita.</span>
+                </figcaption>
+                <img src="/fotos/05_pa_carregadeira.webp" width="382" height="510" loading="lazy" alt="Pá-carregadeira para movimentação de agregados" />
+              </figure>
+              <figure class="gallery-feature">
+                <figcaption>
+                  Área de produção
+                  <span class="gallery-description">Vista da central e do pátio onde os caminhões circulam.</span>
+                </figcaption>
+                <img src="/fotos/11_visao_geral_usina.webp" width="680" height="510" loading="lazy" alt="Vista geral da área de produção" />
+              </figure>
+              <figure>
+                <figcaption>
+                  Frota de betoneiras
+                  <span class="gallery-description">Os tambores giram durante o transporte até a obra.</span>
+                </figcaption>
+                <img src="/fotos/02_frota_alinhada.webp" width="680" height="510" loading="lazy" alt="Caminhões-betoneira da Costa Mix alinhados" />
+              </figure>
+            </div>
           </div>
         </div>
-        <div class="photos" role="group" aria-label="Galeria da Costa Mix">
-          <img
-            width="680"
-            height="510"
-            loading="lazy"
-            data-src="/fotos/07_central_producao.webp"
-            alt="Central de produção e caminhão sob a estrutura de carregamento"
-          />
-          <img
-            width="680"
-            height="510"
-            loading="lazy"
-            data-src="/fotos/03_painel_producao.webp"
-            alt="Painel de controle da dosagem"
-          />
-          <img
-            width="382"
-            height="510"
-            loading="lazy"
-            data-src="/fotos/06_silo_e_equipamentos.webp"
-            alt="Silo e equipamentos da usina"
-          />
-          <img
-            width="382"
-            height="510"
-            loading="lazy"
-            data-src="/fotos/05_pa_carregadeira.webp"
-            alt="Pá-carregadeira para movimentação de agregados"
-          />
-          <img
-            width="680"
-            height="510"
-            loading="lazy"
-            data-src="/fotos/11_visao_geral_usina.webp"
-            alt="Vista geral da área de produção"
-          />
-          <img
-            width="680"
-            height="510"
-            loading="lazy"
-            data-src="/fotos/02_frota_alinhada.webp"
-            alt="Caminhões-betoneira da Costa Mix alinhados"
-          />
-        </div>
-      </section>
-      <section class="process-story" aria-labelledby="process-heading">
-        <div class="process-photo">
-          <img src="/fotos/05_pa_carregadeira.webp" width="382" height="510" loading="lazy" alt="Pá-carregadeira na área de produção da Costa Mix" />
-        </div>
-        <div class="process-copy">
-          <span class="eyebrow">Da origem à obra</span>
-          <h2 id="process-heading">Concreto<br /><span>em movimento.</span></h2>
-          <p>Conhecer a origem dos agregados e acompanhar as etapas da produção faz parte do trabalho que começa na usina e segue até a sua obra.</p>
-          <a class="text-link" href="#calculadora">Planeje sua concretagem <svg><use href="#seta" /></svg></a>
-        </div>
-        <span class="process-number" aria-hidden="true">02</span>
       </section>
       <section class="journey-story" aria-labelledby="journey-heading">
         <div class="journey-story-head">
@@ -272,12 +264,11 @@
         </div>
       </section>
       <section class="two-worlds" aria-labelledby="two-worlds-title">
-        <div class="two-worlds-photo two-worlds-photo-left" aria-hidden="true"></div>
-        <div class="two-worlds-photo two-worlds-photo-right" aria-hidden="true"></div>
         <span class="two-worlds-kicker">COSTA MIX / PRODUÇÃO E ENTREGA</span>
         <h2 id="two-worlds-title" class="sr">Da usina à sua obra</h2>
         <div class="two-worlds-columns">
           <div><h3><span>Na</span> usina</h3><p>Conheça a estrutura, os equipamentos e as etapas da produção.</p><a href="#estrutura" aria-label="Conhecer a estrutura da usina">Explorar a usina <svg><use href="#seta" /></svg></a></div>
+          <img class="two-worlds-truck" src="/betoneira-aerea.webp" width="400" height="1200" alt="" loading="lazy" decoding="async">
           <div><h3><span>Na</span> obra</h3><p>Planeje o volume e converse com a equipe sobre sua concretagem.</p><a href="#calculadora" aria-label="Calcular o volume para a obra">Planejar a obra <svg><use href="#seta" /></svg></a></div>
         </div>
       </section>

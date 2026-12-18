@@ -74,6 +74,44 @@ test('movimento reduzido dispensa o GLB e a tela de carga', async ({ page }) => 
   await expect(page.getByRole('banner').getByRole('button', { name: /Solicitar/ })).toBeVisible()
   expect(loaded).toBe(false)
 })
+
+test('a betoneira segue a rolagem até o centro da seção sem timeline CSS', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.route('**/betoneira.glb', (route) => route.abort())
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  await expect(page.locator('.loading')).toBeHidden()
+  await page.addStyleTag({ content: '.two-worlds { view-timeline-name: none !important; }' })
+  const section = page.getByRole('region', { name: 'Da usina à sua obra' })
+  const truck = section.locator('.two-worlds-truck')
+
+  const scrollTo = (fraction: number) => section.evaluate((section, fraction) => {
+    const { top, height } = section.getBoundingClientRect()
+    window.scrollTo({
+      top: window.scrollY + top - innerHeight + (height + innerHeight) * fraction,
+      behavior: 'instant',
+    })
+  }, fraction)
+  const displacement = () => truck.evaluate((image) => {
+    const transform = getComputedStyle(image).transform
+    return transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m42
+  })
+
+  await scrollTo(.25)
+  await expect.poll(displacement).toBeGreaterThan(30)
+  const incoming = await displacement()
+  await scrollTo(.4)
+  await expect.poll(displacement).toBeLessThan(incoming)
+  expect(await displacement()).toBeGreaterThan(0)
+  await scrollTo(.5)
+  await expect.poll(displacement).toBeLessThan(1)
+  await scrollTo(.25)
+  await expect.poll(displacement).toBeGreaterThan(30)
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect.poll(displacement).toBe(0)
+})
+
 test('a entrada acompanha a imagem e libera o conteúdo antes do 3D', async ({ page }) => {
   let releasePoster!: () => void, releaseModel!: () => void
   const poster = new Promise<void>((resolve) => {

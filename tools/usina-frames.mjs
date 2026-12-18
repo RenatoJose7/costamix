@@ -18,11 +18,13 @@ try {
   const frames = []
   for (let i = 0; i < count; i++) {
     const base64 = await page.evaluate(progress => window.usinaFrame(progress), i / (count - 1))
-    frames.push({ input: Buffer.from(base64, 'base64'), left: 0, top: 500 * i })
+    frames.push({ input: Buffer.from(base64, 'base64'), left: 0, top: 600 * i })
   }
   await sharp(frames[0].input).webp({ quality: 87 }).toFile('public/usina-maquete.webp')
-  await sharp({ create: { width: 800, height: 500 * count, channels: 4, background: '#0000' } })
-    .composite(frames).webp({ quality: 77, effort: 6 }).toFile('public/usina-giro.webp')
+  await sharp({ create: { width: 960, height: 600 * count, channels: 4, background: '#0000' } })
+    .composite(frames).webp({ quality: 75, alphaQuality: 85, effort: 5 }).toFile('public/usina-giro.webp')
+  await sharp('public/usina-giro.webp').resize(512).webp({ quality: 78, alphaQuality: 85 })
+    .toFile('public/usina-giro-m.webp')
 } finally {
   await browser.close()
 }
